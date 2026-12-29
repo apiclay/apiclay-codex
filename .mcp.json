@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "apiclay": {
+      "url": "https://api.apiclay.com/v1/mcp",
+      "bearer_token_env_var": "APICLAY_API_KEY",
+      "tools": {
+        "apiclay_call_api": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_client_app_call": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_extract_url": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_webset_create": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_monitor_create": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_monitor_update": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_monitor_delete": {
+          "approval_mode": "prompt"
+        },
+        "apiclay_api_create": {
+          "approval_mode": "prompt"
+        }
+      }
+    }
+  }
+}

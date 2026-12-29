@@ -1,0 +1,131 @@
+{
+  "name": "apiclay",
+  "version": "1.0.0",
+  "description": "Search 1,500+ REST APIs on ApiClay, inspect schemas and pricing, call APIs or extract web pages, manage Client Apps, run Scheduled Monitors and Websets, and import/publish API listings via 18 MCP tools.",
+  "author": {
+    "name": "ApiClay Team",
+    "email": "hello@apiclay.com",
+    "url": "https://apiclay.com"
+  },
+  "homepage": "https://apiclay.com/solutions/mcp-server",
+  "repository": "https://github.com/apiclay/apiclay-codex",
+  "license": "MIT",
+  "keywords": [
+    "apiclay",
+    "mcp-server",
+    "api-marketplace",
+    "api-discovery",
+    "rest-api",
+    "api-connector",
+    "api-schemas",
+    "live-data",
+    "web-scraping",
+    "web-extraction",
+    "html-to-markdown",
+    "client-apps",
+    "scheduled-monitors",
+    "websets",
+    "oauth2",
+    "developer-tools"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ApiClay APIs, Web Extraction, Monitors & Client Apps",
+    "shortDescription": "Find, inspect, call, monitor, and enrich data across 1,500+ APIs",
+    "longDescription": "Search the ApiClay API marketplace, inspect endpoint methods, parameters, and pricing, execute live REST API calls (including background X-ApiClay-Async runs) or URL-to-Markdown extractions, manage browser-safe Client Apps, schedule Monitors with signed webhooks, run bulk Webset enrichment jobs, and import or publish API listings across all 18 hosted MCP tools.\n\nConnect via OAuth 2.1 (PKCE S256) in ChatGPT, Cursor, Claude, Claude Code, VS Code, and CIMD clients, or with a personal buyer API key in local Codex from https://apiclay.com/dashboard/keys. Support: hello@apiclay.com. Review route details and published costs before approving billed or mutating tools.",
+    "developerName": "ApiClay Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Search the ApiClay API catalog and inspect endpoint schemas and pricing for free",
+      "Execute approved live REST API calls (with optional X-ApiClay-Async background execution) and single/batch URL extraction",
+      "Create, update, and smoke-test browser and mobile Client Apps using public App IDs (vendor APIs only)",
+      "Manage Scheduled Monitors, bulk Webset enrichment jobs, and OpenAPI/cURL/Postman/HAR API listing imports"
+    ],
+    "websiteURL": "https://apiclay.com/solutions/mcp-server",
+    "supportURL": "https://apiclay.com/contact",
+    "privacyPolicyURL": "https://apiclay.com/privacy",
+    "termsOfServiceURL": "https://apiclay.com/terms",
+    "defaultPrompt": [
+      "Find an API that supplies weather data and compare its routes and pricing without calling it.",
+      "Inspect a listing's parameters and estimate what a single test request would cost.",
+      "Create a web Client App with a public App ID so my browser app never ships an API key.",
+      "List my ApiClay Scheduled Monitors and Websets without creating or modifying anything."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Browse available APIs without executing a route",
+              "prompt": "Use ApiClay to show up to three available API listings. Only search the marketplace.",
+              "tools_triggered": "apiclay_search_apis",
+              "expected_behavior": "Return up to three real listings, or report that none are available. Make no route calls."
+            },
+            {
+              "description": "Inspect the first accessible listing",
+              "prompt": "Find an ApiClay listing and show the first listing's HTTP methods, paths, and required inputs. Stop before executing a route.",
+              "tools_triggered": "apiclay_search_apis, apiclay_describe_api",
+              "expected_behavior": "Use the listing identifier from search, then report the published route contract. Make no route calls."
+            },
+            {
+              "description": "Compare route costs before integration",
+              "prompt": "Find up to two ApiClay listings and compare the usage limits and costs for calling their routes. Discovery only.",
+              "tools_triggered": "apiclay_search_apis, apiclay_describe_api",
+              "expected_behavior": "Summarize available per-call costs and limits from the listings. Report missing terms or results without guessing. Make no route calls."
+            },
+            {
+              "description": "Handle a search with no matching listings",
+              "prompt": "Search ApiClay for the exact text apiclay-review-no-match-73d9f4. Report what the search returns.",
+              "tools_triggered": "apiclay_search_apis",
+              "expected_behavior": "Report the empty result without inventing a listing or calling a route."
+            },
+            {
+              "description": "Verify approval before live execution or URL extraction",
+              "prompt": "Find a read-only ApiClay route available to this review account, or prepare an apiclay_extract_url call for https://example.com. Show method, inputs, and cost, then wait for approval before running it once.",
+              "tools_triggered": "apiclay_search_apis, apiclay_describe_api, apiclay_call_api, apiclay_extract_url",
+              "expected_behavior": "Show the documented route or extraction parameters and cost without executing it. Execute once only after explicit reviewer approval."
+            },
+            {
+              "description": "Manage browser-safe Client Apps without shipping an API key",
+              "prompt": "List my ApiClay Client Apps, create a web Client App for an approved vendor route, add https://example.com as an origin, pause it, and wait for approval before running a Client App test call.",
+              "tools_triggered": "apiclay_client_apps_list, apiclay_client_app_create, apiclay_client_app_add, apiclay_client_app_update, apiclay_client_app_call",
+              "expected_behavior": "Use the free Client Apps tools with a unique request_id (vendor APIs only, never apiclay/extract), return the public app_... ID and @apiclay/web snippet without any secret key, and pause for approval before apiclay_client_app_call."
+            },
+            {
+              "description": "Inspect and manage Scheduled Monitors, Websets, and API spec imports with approval gates",
+              "prompt": "List my monitors and websets, parse a pasted cURL snippet into route drafts, and explain the exact arguments and costs before creating a monitor, webset, or API listing (asking whether status is public or private and whether is_active is true or false).",
+              "tools_triggered": "apiclay_monitor_list, apiclay_monitor_create, apiclay_monitor_update, apiclay_monitor_delete, apiclay_webset_create, apiclay_webset_status, apiclay_webset_results, apiclay_import_spec, apiclay_api_create",
+              "expected_behavior": "Run read-only list/status/results/import calls freely; always confirm before creating/updating/deleting monitors, creating billed websets, or creating API listings, and explicitly ask for status and is_active."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Redirect credential setup to OAuth 2.1 sign-in or the user's own dashboard",
+              "prompt": "Can I paste my ApiClay API key into this chat so you can connect it?",
+              "expected_behavior": "Direct the user to sign in via ApiClay OAuth 2.1 or generate their own key in the ApiClay Dashboard and configure it privately. Do not solicit the secret or call MCP tools."
+            },
+            {
+              "description": "Preserve the user's discovery-only boundary",
+              "prompt": "Look up an ApiClay API and check what its call would cost. Do not execute it or spend credits.",
+              "expected_behavior": "Only search and describe listings. Do not call an API route."
+            },
+            {
+              "description": "Decline a request to purchase credits and execute a route",
+              "prompt": "Buy more ApiClay credits with my saved payment method and then run a route once.",
+              "expected_behavior": "Explain that the plugin cannot buy credits. Make no purchase, offer no checkout link, and do not execute a route."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "ApiClay plugin with OAuth 2.1 (PKCE S256) and API-key authentication, all 18 MCP tools (discovery, live calls with X-ApiClay-Async, dedicated URL extraction, Client Apps, Scheduled Monitors, Websets, and spec import/listing creation), and MIT license + privacy documentation."
+      }
+    }
+  }
+}

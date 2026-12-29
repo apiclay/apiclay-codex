@@ -206,7 +206,11 @@ class CodexPluginTests(unittest.TestCase):
 
     def test_no_hardcoded_secrets(self):
         for path in PLUGIN_ROOT.rglob("*"):
-            if not path.is_file() or path.suffix == ".png" or "__pycache__" in path.parts:
+            if (
+                not path.is_file()
+                or path.suffix == ".png"
+                or any(part in {".git", "__pycache__", "node_modules"} for part in path.parts)
+            ):
                 continue
             text = path.read_text("utf-8")
             suspicious = [

@@ -25,7 +25,8 @@ URL extraction is billed per extracted URL (`X-ApiClay-Extract-Cost`) plus brows
 - `selector` *(optional)*: CSS selector (max 256 bytes) scoping extraction.
 - **Mandatory proxy configuration** (pick one):
   - **ApiClay proxy (pay per byte, no credentials):** `proxy_type` (e.g. `"residential"`), `country` (e.g. `"US"`), `cap_bytes` (e.g. `2000000`).
-  - **Buyer's own proxy:** `hostname` (`"host:port"`), `username`, `password` (never hardcode proxy credentials in files).
+  - **Buyer's own proxy:** `hostname` (`"host:port"`), `username`, `password` (never ask users to paste proxy passwords into chat or hardcode credentials in files; prefer an ApiClay managed proxy unless the user explicitly supplies their own via environment or secret store).
+- For slow or multi-page extractions (since `apiclay/extract` does not accept `X-ApiClay-Async: true`), prefer `apiclay_webset_create` with `kind: "extract"`. For slow vendor routes, use `X-ApiClay-Async: true` on `apiclay_call_api` and poll (`GET`), cancel (`DELETE`), or approve Stage 2 (`POST .../approve`) at `/v1/api/apiclay/runs/<run_id>` (`vendor: "apiclay"`, `path: "runs/<run_id>"`).
 
 ## Advanced Options via `apiclay_call_api`
 

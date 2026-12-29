@@ -39,7 +39,7 @@ For Codex desktop, set `APICLAY_API_KEY` in the app launch environment and fully
 2. **Disclose cost and get explicit approval before billed or mutating calls:**
    Before invoking `apiclay_call_api`, `apiclay_client_app_call`, `apiclay_extract_url`, `apiclay_webset_create`, `apiclay_monitor_create`, `apiclay_monitor_update`, `apiclay_monitor_delete`, or `apiclay_api_create`, clearly show inputs, side effects, and published costs, and wait for explicit approval. Honor discovery-only requests strictly.
 3. **Background execution for slow routes (`X-ApiClay-Async`):**
-   Any slow `apiclay_call_api` route except `path: "extract"` can run in the background by sending header `X-ApiClay-Async: true`. It returns a `run_id` immediately; poll with `vendor: "apiclay"`, `path: "runs/<run_id>"`, `method: "GET"` until `done` is `true`.
+   Any slow `apiclay_call_api` route except `path: "extract"` can run in the background by sending header `X-ApiClay-Async: true`. It returns a `run_id` immediately; manage it via `vendor: "apiclay"` (or REST `/v1/api/apiclay/runs/<run_id>`): poll with `method: "GET"`, `path: "runs/<run_id>"` until `done` is `true`, cancel with `method: "DELETE"`, `path: "runs/<run_id>"`, or submit Stage-2 approval (after reviewing Stage 1 and obtaining explicit user confirmation) with `method: "POST"`, `path: "runs/<run_id>/approve"`.
 4. **Specialized workflows:**
    - Public web page extraction: see `url-extract` skill (`apiclay_extract_url` or `apiclay_call_api` with `vendor: "apiclay"`, `path: "extract"`).
    - Browser and mobile apps: see `client-apps` skill (`apiclay_client_apps_list`, `apiclay_client_app_create`, `apiclay_client_app_add`, `apiclay_client_app_update`, `apiclay_client_app_call`; vendor APIs only, never `apiclay/extract`).
